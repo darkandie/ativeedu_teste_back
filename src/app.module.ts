@@ -6,16 +6,14 @@ import { UserService } from './modules/user/user.service';
 import { UserController } from './modules/user/user.controller';
 import { UserModule } from './modules/user/user.module';
 import { AuthService } from './modules/auth/auth.service';
-import { AuthModule } from './modules/auth/auth.module';
-import { SController } from './module/s/s.controller';
-import { TaskController } from './modules/task/task.controller';
+import { AuthModule } from './modules/auth/auth.module';;
 import { TaskModule } from './modules/task/task.module';
 import { TaskService } from './modules/task/task.service';
 import { TaskController } from './modules/task/task.controller';
 
 @Module({
   imports: [UserModule, AuthModule, TaskModule],
-  controllers: [AppController, UserController, SController, TaskController],
+  controllers: [AppController, UserController, TaskController],
   providers: [AppService, PrismaService, UserService, AuthService, TaskService],
 })
 export class AppModule {}

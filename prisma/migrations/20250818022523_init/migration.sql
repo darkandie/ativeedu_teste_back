@@ -1,3 +1,6 @@
+-- CreateEnum
+CREATE TYPE "public"."TaskStatus" AS ENUM ('PENDING', 'IN_PROGRESS', 'TESTING', 'DONE');
+
 -- CreateTable
 CREATE TABLE "public"."User" (
     "id" TEXT NOT NULL,
@@ -16,6 +19,7 @@ CREATE TABLE "public"."Task" (
     "title" TEXT NOT NULL,
     "description" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
+    "status" "public"."TaskStatus" NOT NULL DEFAULT 'PENDING',
 
     CONSTRAINT "Task_pkey" PRIMARY KEY ("id")
 );
