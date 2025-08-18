@@ -3,7 +3,8 @@ FROM node:22-alpine as development
 WORKDIR /app
 
 COPY . .
-RUN npm install --quiet --no-optional --no-fund --loglevel=error
+
+RUN npm install
 
 RUN yarn build
 
