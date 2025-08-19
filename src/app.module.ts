@@ -10,10 +10,12 @@ import { AuthModule } from './modules/auth/auth.module';;
 import { TaskModule } from './modules/task/task.module';
 import { TaskService } from './modules/task/task.service';
 import { TaskController } from './modules/task/task.controller';
+import { AuthController } from './modules/auth/auth.controller';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
-  imports: [UserModule, AuthModule, TaskModule],
-  controllers: [AppController, UserController, TaskController],
+  imports: [UserModule, AuthModule, TaskModule, ConfigModule.forRoot({ isGlobal: true })],
+  controllers: [AppController, UserController, TaskController, AuthController],
   providers: [AppService, PrismaService, UserService, AuthService, TaskService],
 })
 export class AppModule {}

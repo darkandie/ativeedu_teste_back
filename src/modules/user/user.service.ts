@@ -26,7 +26,7 @@ export class UserService {
       }
     })
 
-    if(!!userAlreadyExists) {
+    if(userAlreadyExists) {
       throw new UnauthorizedException('Usuário já existe.')
     }
 
