@@ -5,7 +5,7 @@ import { UserRequestDTO } from './dtos/user';
 
 @Injectable()
 export class UserService {
-  constructor(private prismaService: PrismaService) {}
+  constructor(private readonly prismaService: PrismaService) {}
 
   async list () {
     const users = await this.prismaService.user.findMany({
@@ -14,6 +14,7 @@ export class UserService {
         email: true,
         name: true,
         createdAt: true,
+        tasks: true
       },
     });
     return users;

@@ -4,7 +4,7 @@ import type { UserRequestDTO } from './dtos/user';
 
 @Controller('user')
 export class UserController {
-  constructor (private userService:UserService) { }
+  constructor (private readonly userService:UserService) { }
 
   @Get()
   async list() {

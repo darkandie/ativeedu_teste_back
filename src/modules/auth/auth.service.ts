@@ -7,8 +7,8 @@ import { JwtService } from '@nestjs/jwt';
 @Injectable()
 export class AuthService {
   constructor (
-    private prismaService: PrismaService, 
-    private jwtService: JwtService
+    private readonly prismaService: PrismaService, 
+    private readonly jwtService: JwtService
   ) {};
 
   async signin(data: SignInDTO) {
