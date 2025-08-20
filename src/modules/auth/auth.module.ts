@@ -10,7 +10,7 @@ import { AuthService } from './auth.service';
     JwtModule.register({
       global: true,
       secret: jwtContants.secret,
-      signOptions: { expiresIn: '60s' }
+      signOptions: { expiresIn: '1d' }
     })
   ],
   controllers: [AuthController],

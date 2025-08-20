@@ -7,19 +7,6 @@ import { UserRequestDTO } from './dtos/user';
 export class UserService {
   constructor(private readonly prismaService: PrismaService) {}
 
-  async list () {
-    const users = await this.prismaService.user.findMany({
-      select: {
-        id: true,
-        email: true,
-        name: true,
-        createdAt: true,
-        tasks: true
-      },
-    });
-    return users;
-  }
-
   async create(data: UserRequestDTO) {
     const userAlreadyExists =  await this.prismaService.user.findUnique({
       where: {
