@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { TaskCreateDTO, TaskStatus, TaskUpdateDTO } from './dtos/task';
+import { Task } from 'generated/prisma';
 
 @Injectable()
 export class TaskService {
@@ -16,6 +17,12 @@ export class TaskService {
       userId: task.userId,
       status: task.status ?? 'PENDING'
     }
+  }
+
+  async getTasksByUser(userId: string): Promise<Task[]> {
+    return this.prismaService.task.findMany({
+      where: { userId },
+    });
   }
 
   async updateTask(taskId: string, data: TaskUpdateDTO) {

@@ -14,6 +14,7 @@ async function bootstrap() {
   const documentFactory = () => SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api/docs', app, documentFactory);
   app.useGlobalPipes(new ValidationPipe());
+  app.enableCors();
   await app.listen(3000, '0.0.0.0');
 }
 bootstrap();

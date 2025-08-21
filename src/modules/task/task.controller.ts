@@ -1,8 +1,9 @@
 import { TaskService } from './task.service';
-import { Body, Controller, Delete, Param, Patch, Post, UseGuards } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Delete, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { TaskCreateDTO, TaskStatus, TaskUpdateDTO, UpdateTaskStatusDto } from './dtos/task';
 import { AuthGuard } from '../auth/auth.guard';
 import { ApiDoc } from 'src/shared/DecoratorFactorySwagger';
+import { Task } from 'generated/prisma';
 
 @UseGuards(AuthGuard)
 @Controller('task')
@@ -19,6 +20,14 @@ export class TaskController {
   })
   async create(@Body() body: TaskCreateDTO) {
     return this.taskService.create(body);
+  }
+
+  @Get()
+  async getTasks(@Query('userId') userId: string): Promise<Task[]> {
+    if (!userId) {
+      throw new BadRequestException('Parâmetro userId é obrigatório');
+    }
+    return this.taskService.getTasksByUser(userId);
   }
   
   @Patch(":id")

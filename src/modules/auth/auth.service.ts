@@ -35,7 +35,12 @@ export class AuthService {
     })
 
     return {
-      accessToken
+      accessToken,
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email
+      }
     };
   }
 }
